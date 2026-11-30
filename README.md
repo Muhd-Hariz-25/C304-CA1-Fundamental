@@ -1,4 +1,4 @@
-# C304-CA1-Fundamental
+# Fundamental App
 ### 1. The Problem Statement
 
 Hawkers work 12–14 hour days under extreme cost pressures—spending over S\$10,000/month on rent, ingredients, and fees while taking home razor-thin profits ([Hawkernomics, 2025](https://www.hack.gov.sg/2025/hawkernomics/)).
