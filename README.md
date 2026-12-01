@@ -25,11 +25,16 @@ As successful stalls expand to multiple outlets and approach Singapore's [S\$1 m
 
 * **High Penalty Risk When Scaling Up:** When a hardworking hawker finally succeeds and opens a 2nd or 3rd stall, crossing S\$1 million in annual turnover triggers [mandatory 9% GST registration](https://www.iras.gov.sg/taxes/goods-services-tax-\(gst\)/gst-registration-deregistration/do-i-need-to-register-for-gst) and strict [5-year audit record-keeping](https://www.iras.gov.sg/taxes/goods-services-tax-\(gst\)/basics-of-gst/invoicing-price-display-and-record-keeping/keeping-records)—catching them unprepared with shoeboxes of faded thermal receipts.
 
-### 4. Creating a web application to help automate invoices & keeping tracks of cashflow / sales.
+### 4. Our Solution
+* Centralized Digital Bookkeeping: Build a user-friendly web application tailored for hawker stall owners to automate invoicing and track daily cash flow without manual spreadsheets.
+* Visual Financial Insights: Transform monthly expenses and revenue into simple, easy-to-read charts and graphs, helping stall owners spot ingredient cost spikes and profit trends at a glance.
+* **Why is this unique**
+* Built for Hawker Centers: Enterprise accounting software is usually priced and designed for large retail chains, shopping malls, and data centres.
+* Preserving Singapore’s Hawker Heritage: By stripping away complex corporate jargon and high subscription fees, our platform empowers local hawkers to spend less time on paperwork and more time perfecting their craft—safeguarding the heart of Singapore's food culture.
 
 ### 5. Taskings Feature Allocations:
-Dashboard (chartJS) charts - 
-CRUD Invoices - 
-Accounts (Employee | Owner) - 
-Logins | Logout - 
-Generating of  - 
+* Dashboard (chartJS) charts - 
+* CRUD Invoices - 
+* Accounts (Employee | Owner) - 
+* Logins | Logout - 
+* Generating of  - 
