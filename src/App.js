@@ -1,25 +1,98 @@
-import logo from './logo.svg';
+import React, { useState, useRef } from 'react';
+import RecordForm from './components/RecordForm';
+import TransactionList from './components/TransactionList';
+import Dashboard from './components/Dashboard';
+import STALLS from './data/stalls.json';
+import initialInvoicesData from './data/invoices.json';
 import './App.css';
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+  const [role, setRole] = useState('manager');
+  const [selectedStallUen, setSelectedStallUen] = useState('All');
+  const [invoices, setInvoices] = useState(initialInvoicesData);
+  const fileInputRef = useRef(null);
 
-export default App;
+  // Add a new invoice record
+  const addInvoice = (newInv) => {
+    const generatedId = `INV-${Math.floor(1000 + Math.random() * 9000)}`;
+    setInvoices([{ ...newInv, id: generatedId, status: 'Active' }, ...invoices]);
+  };
+
+  // Mark an invoice as Voided (Manager only)
+  const voidInvoice = (id) => {
+    setInvoices(invoices.map(inv => 
+      inv.id === id ? { ...inv, status: 'Voided' } : inv
+    ));
+  };
+
+  // Permanently delete an invoice (Manager only)
+  const deleteInvoice = (id) => {
+    setInvoices(invoices.filter(inv => inv.id !== id));
+  };
+
+  // Import JSON file handler with UEN validation
+  const handleImportJSON = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      try {
+        const parsedData = JSON.parse(event.target.result);
+        
+        if (!Array.isArray(parsedData)) {
+          alert('Invalid JSON format: Expected an array of invoices.');
+          return;
+        }
+
+        const validUens = STALLS.map(s => s.stallUen.toUpperCase());
+
+        const formattedInvoices = parsedData.map((item, index) => {
+          const normalizedUen = item.stallUen ? item.stallUen.toUpperCase().trim() : '';
+          return {
+            id: item.id || `INV-${1000 + index}`,
+            stallUen: validUens.includes(normalizedUen) ? normalizedUen : STALLS[0].stallUen,
+            name: item.name || 'Untitled Invoice',
+            startDate: item.startDate || new Date().toISOString().split('T')[0],
+            endDate: item.endDate || '',
+            type: item.type === 'Payable' ? 'Payable' : 'Receivable',
+            amount: Number(item.amount) || 0,
+            receipt: item.receipt || null,
+            status: item.status === 'Voided' ? 'Voided' : 'Active',
+          };
+        });
+
+        setInvoices(formattedInvoices);
+        alert(`Successfully imported ${formattedInvoices.length} invoices!`);
+      } catch (err) {
+        alert('Error reading JSON file. Please check that the syntax is valid.');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = null;
+  };
+
+  // Export current state to downloadable JSON
+  const handleExportJSON = () => {
+    const dataStr = JSON.stringify(invoices, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `hawker_invoices_${new Date().toISOString().split('T')[0]}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  // Filter invoices by Stall UEN
+  const filteredInvoices = selectedStallUen === 'All' 
+    ? invoices 
+    : invoices.filter(inv => inv.stallUen === selectedStallUen);
+
+  return (
+    <div className="app-container">
+      <header className="navbar">
+        <h1>🍜 HawkerLedger Invoice Manager</h1>
+        
+        <div className="controls">

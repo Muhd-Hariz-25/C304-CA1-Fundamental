@@ -1,0 +1,57 @@
+[
+  {
+    "id": "INV-1001",
+    "stallUen": "53412890A",
+    "name": "Corporate Lunch Catering",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-01",
+    "type": "Receivable",
+    "amount": 850.50,
+    "receipt": null,
+    "status": "Active"
+  },
+  {
+    "id": "INV-1002",
+    "stallUen": "53412890A",
+    "name": "Fresh Poultry Supply",
+    "startDate": "2026-12-01",
+    "endDate": "",
+    "type": "Payable",
+    "amount": 210.00,
+    "receipt": "chicken_invoice.jpg",
+    "status": "Active"
+  },
+  {
+    "id": "INV-1003",
+    "stallUen": "202109482K",
+    "name": "Weekly Walk-in & Delivery Sales",
+    "startDate": "2026-11-25",
+    "endDate": "2026-12-01",
+    "type": "Receivable",
+    "amount": 1640.00,
+    "receipt": null,
+    "status": "Active"
+  },
+  {
+    "id": "INV-1004",
+    "stallUen": "202109482K",
+    "name": "Monthly LPG Gas Cylinder",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "type": "Payable",
+    "amount": 95.00,
+    "receipt": "gas_bill.pdf",
+    "status": "Active"
+  },
+  {
+    "id": "INV-1005",
+    "stallUen": "53398712M",
+    "name": "Coffee Beans & Condensed Milk",
+    "startDate": "2026-12-02",
+    "endDate": "",
+    "type": "Payable",
+    "amount": 320.00,
+    "receipt": "supplier_receipt.png",
+    "status": "Active"
+  }
+]
