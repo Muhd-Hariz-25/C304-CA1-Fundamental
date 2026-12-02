@@ -53,5 +53,148 @@
     "amount": 320.00,
     "receipt": "supplier_receipt.png",
     "status": "Active"
+  },
+  {
+    "id": "INV-1006",
+    "stallUen": "53398712M",
+    "name": "Morning Kaya Toast & Kopi Sales",
+    "startDate": "2026-12-03",
+    "endDate": "",
+    "type": "Receivable",
+    "amount": 1120.00,
+    "receipt": null,
+    "status": "Active"
+  },
+  {
+    "id": "INV-1007",
+    "stallUen": "53412890A",
+    "name": "November Daily Stall Sales",
+    "startDate": "2026-11-18",
+    "endDate": "2026-11-30",
+    "type": "Receivable",
+    "amount": 2450.00,
+    "receipt": null,
+    "status": "Active"
+  },
+  {
+    "id": "INV-1008",
+    "stallUen": "53412890A",
+    "name": "Jasmine Rice & Chilli Stock",
+    "startDate": "2026-11-10",
+    "endDate": "",
+    "type": "Payable",
+    "amount": 480.00,
+    "receipt": "rice_supplier.pdf",
+    "status": "Active"
+  },
+  {
+    "id": "INV-1009",
+    "stallUen": "202109482K",
+    "name": "Seafood & Laksa Paste Supply",
+    "startDate": "2026-11-12",
+    "endDate": "",
+    "type": "Payable",
+    "amount": 610.00,
+    "receipt": "seafood_inv.jpg",
+    "status": "Active"
+  },
+  {
+    "id": "INV-1010",
+    "stallUen": "53398712M",
+    "name": "November Beverage & Snack Sales",
+    "startDate": "2026-11-20",
+    "endDate": "",
+    "type": "Receivable",
+    "amount": 1890.00,
+    "receipt": null,
+    "status": "Active"
+  },
+  {
+    "id": "INV-1011",
+    "stallUen": "53412890A",
+    "name": "October Event Buffet Order",
+    "startDate": "2026-10-15",
+    "endDate": "",
+    "type": "Receivable",
+    "amount": 1920.00,
+    "receipt": null,
+    "status": "Active"
+  },
+  {
+    "id": "INV-1012",
+    "stallUen": "53412890A",
+    "name": "October Poultry & Packaging",
+    "startDate": "2026-10-08",
+    "endDate": "",
+    "type": "Payable",
+    "amount": 530.00,
+    "receipt": "oct_supply.pdf",
+    "status": "Active"
+  },
+  {
+    "id": "INV-1013",
+    "stallUen": "202109482K",
+    "name": "October Dine-In & GrabFood Sales",
+    "startDate": "2026-10-22",
+    "endDate": "",
+    "type": "Receivable",
+    "amount": 2150.00,
+    "receipt": null,
+    "status": "Active"
+  },
+  {
+    "id": "INV-1014",
+    "stallUen": "202109482K",
+    "name": "Coconut Milk & Noodles Restock",
+    "startDate": "2026-10-05",
+    "endDate": "",
+    "type": "Payable",
+    "amount": 420.00,
+    "receipt": null,
+    "status": "Active"
+  },
+  {
+    "id": "INV-1015",
+    "stallUen": "53398712M",
+    "name": "October Coffee & Tea Sales",
+    "startDate": "2026-10-25",
+    "endDate": "",
+    "type": "Receivable",
+    "amount": 1650.00,
+    "receipt": null,
+    "status": "Active"
+  },
+  {
+    "id": "INV-1016",
+    "stallUen": "53412890A",
+    "name": "September Walk-In Sales",
+    "startDate": "2026-09-19",
+    "endDate": "",
+    "type": "Receivable",
+    "amount": 1780.00,
+    "receipt": null,
+    "status": "Active"
+  },
+  {
+    "id": "INV-1017",
+    "stallUen": "202109482K",
+    "name": "September Weekend Crowd Sales",
+    "startDate": "2026-09-26",
+    "endDate": "",
+    "type": "Receivable",
+    "amount": 1980.00,
+    "receipt": null,
+    "status": "Active"
+  },
+  {
+    "id": "INV-1018",
+    "stallUen": "53398712M",
+    "name": "September Dairy & Sugar Wholesale",
+    "startDate": "2026-09-14",
+    "endDate": "",
+    "type": "Payable",
+    "amount": 390.00,
+    "receipt": "sept_dairy.pdf",
+    "status": "Active"
   }
 ]

@@ -1,0 +1,37 @@
+[
+  {
+    "username": "manager",
+    "password": "123",
+    "name": "Sarah Tan (Centre Manager)",
+    "role": "manager",
+    "stallUen": "All"
+  },
+  {
+    "username": "ahhock",
+    "password": "123",
+    "name": "Ah Hock",
+    "role": "staff",
+    "stallUen": "53412890A"
+  },
+  {
+    "username": "laksaking",
+    "password": "123",
+    "name": "Lim Wei Jie",
+    "role": "staff",
+    "stallUen": "202109482K"
+  },
+  {
+    "username": "kopitiam",
+    "password": "123",
+    "name": "Mdm Siti",
+    "role": "staff",
+    "stallUen": "53398712M"
+  },
+  {
+    "username": "rojak",
+    "password": "123",
+    "name": "Uncle Ravi",
+    "role": "staff",
+    "stallUen": "202344109D"
+  }
+]

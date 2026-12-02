@@ -13,7 +13,7 @@ import { Bar, Doughnut } from 'react-chartjs-2';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Title, Tooltip, Legend);
 
-function Dashboard({ invoices, stalls }) {
+function Dashboard({ invoices, stalls, selectedStallUen, selectedMonth }) {
   const activeInvoices = invoices.filter(inv => inv.status === 'Active');
 
   const totalReceivable = activeInvoices
@@ -26,30 +26,68 @@ function Dashboard({ invoices, stalls }) {
 
   const netCashflow = totalReceivable - totalPayable;
 
-  // Bar Chart: Match invoices by stallUen
-  const barData = {
-    labels: stalls.map(s => `${s.stallName} (${s.stallUen})`),
-    datasets: [
-      {
-        label: 'Receivable ($)',
-        data: stalls.map(stall =>
-          activeInvoices
-            .filter(inv => inv.stallUen === stall.stallUen && inv.type === 'Receivable')
-            .reduce((sum, inv) => sum + inv.amount, 0)
-        ),
-        backgroundColor: '#2ecc71',
-      },
-      {
-        label: 'Payable ($)',
-        data: stalls.map(stall =>
-          activeInvoices
-            .filter(inv => inv.stallUen === stall.stallUen && inv.type === 'Payable')
-            .reduce((sum, inv) => sum + inv.amount, 0)
-        ),
-        backgroundColor: '#e74c3c',
-      },
-    ],
+  const isAllStalls = selectedStallUen === 'All';
+  const currentStall = stalls.find(s => s.stallUen === selectedStallUen);
+
+  // Extract sorted unique YYYY-MM months from active invoices
+  const uniqueMonths = Array.from(
+    new Set(activeInvoices.map(inv => inv.startDate.slice(0, 7)))
+  ).sort();
+
+  const formatMonthLabel = (ym) => {
+    const [year, month] = ym.split('-');
+    const date = new Date(year, Number(month) - 1);
+    return date.toLocaleString('en-SG', { month: 'short', year: 'numeric' });
   };
+
+  // Switch Bar Chart data dynamically: By Stall (All) vs. By Month (Single Store)
+  const barData = isAllStalls
+    ? {
+        labels: stalls.map(s => `${s.stallName} (${s.stallUen})`),
+        datasets: [
+          {
+            label: 'Receivable ($)',
+            data: stalls.map(stall =>
+              activeInvoices
+                .filter(inv => inv.stallUen === stall.stallUen && inv.type === 'Receivable')
+                .reduce((sum, inv) => sum + inv.amount, 0)
+            ),
+            backgroundColor: '#2ecc71',
+          },
+          {
+            label: 'Payable ($)',
+            data: stalls.map(stall =>
+              activeInvoices
+                .filter(inv => inv.stallUen === stall.stallUen && inv.type === 'Payable')
+                .reduce((sum, inv) => sum + inv.amount, 0)
+            ),
+            backgroundColor: '#e74c3c',
+          },
+        ],
+      }
+    : {
+        labels: uniqueMonths.map(formatMonthLabel),
+        datasets: [
+          {
+            label: 'Receivable ($)',
+            data: uniqueMonths.map(month =>
+              activeInvoices
+                .filter(inv => inv.startDate.startsWith(month) && inv.type === 'Receivable')
+                .reduce((sum, inv) => sum + inv.amount, 0)
+            ),
+            backgroundColor: '#2ecc71',
+          },
+          {
+            label: 'Payable ($)',
+            data: uniqueMonths.map(month =>
+              activeInvoices
+                .filter(inv => inv.startDate.startsWith(month) && inv.type === 'Payable')
+                .reduce((sum, inv) => sum + inv.amount, 0)
+            ),
+            backgroundColor: '#e74c3c',
+          },
+        ],
+      };
 
   const doughnutData = {
     labels: ['Receivable (Inflow)', 'Payable (Outflow)'],
@@ -61,9 +99,15 @@ function Dashboard({ invoices, stalls }) {
     ],
   };
 
+  const monthSuffix = selectedMonth === 'All' ? 'All Months' : formatMonthLabel(selectedMonth);
+
   return (
     <section className="dashboard-section">
-      <h2>📊 Manager Invoice Overview</h2>
+      <h2>
+        📊 {isAllStalls
+          ? `Manager Overview (${monthSuffix})`
+          : `${currentStall ? currentStall.stallName : selectedStallUen} — ${monthSuffix}`}
+      </h2>
       
       <div className="kpi-cards">
         <div className="card income">
@@ -82,11 +126,15 @@ function Dashboard({ invoices, stalls }) {
 
       <div className="charts-grid">
         <div className="chart-box">
-          <h3>Receivables vs. Payables by Stall UEN</h3>
+          <h3>
+            {isAllStalls
+              ? `Receivables vs. Payables by Stall (${monthSuffix})`
+              : `Monthly Receivables vs. Payables (${monthSuffix})`}
+          </h3>
           <Bar data={barData} options={{ responsive: true }} />
         </div>
         <div className="chart-box doughnut-box">
-          <h3>Overall Invoice Split</h3>
+          <h3>Invoice Split ({monthSuffix})</h3>
           <Doughnut data={doughnutData} options={{ responsive: true }} />
         </div>
       </div>

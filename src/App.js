@@ -1,4 +1,7 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import Login from './components/Login';
 import RecordForm from './components/RecordForm';
 import TransactionList from './components/TransactionList';
 import Dashboard from './components/Dashboard';
@@ -7,10 +10,27 @@ import initialInvoicesData from './data/invoices.json';
 import './App.css';
 
 function App() {
-  const [role, setRole] = useState('manager');
+  const [currentUser, setCurrentUser] = useState(null); // null = shows Login screen
+  const [activePage, setActivePage] = useState('dashboard'); // 'dashboard' | 'records' | 'add'
   const [selectedStallUen, setSelectedStallUen] = useState('All');
+  const [selectedMonth, setSelectedMonth] = useState('All');
   const [invoices, setInvoices] = useState(initialInvoicesData);
-  const fileInputRef = useRef(null);
+
+  // Handle Login
+  const handleLogin = (user) => {
+    setCurrentUser(user);
+    setSelectedStallUen(user.role === 'manager' ? 'All' : user.stallUen);
+    setSelectedMonth('All');
+    setActivePage('dashboard');
+  };
+
+  // Handle Logout
+  const handleLogout = () => {
+    setCurrentUser(null);
+    setSelectedStallUen('All');
+    setSelectedMonth('All');
+    setActivePage('dashboard');
+  };
 
   // Add a new invoice record
   const addInvoice = (newInv) => {
@@ -20,14 +40,14 @@ function App() {
 
   // Mark an invoice as Voided (Manager only)
   const voidInvoice = (id) => {
-    setInvoices(invoices.map(inv => 
-      inv.id === id ? { ...inv, status: 'Voided' } : inv
-    ));
+    setInvoices(
+      invoices.map((inv) => (inv.id === id ? { ...inv, status: 'Voided' } : inv))
+    );
   };
 
   // Permanently delete an invoice (Manager only)
   const deleteInvoice = (id) => {
-    setInvoices(invoices.filter(inv => inv.id !== id));
+    setInvoices(invoices.filter((inv) => inv.id !== id));
   };
 
   // Import JSON file handler with UEN validation
@@ -39,13 +59,13 @@ function App() {
     reader.onload = (event) => {
       try {
         const parsedData = JSON.parse(event.target.result);
-        
+
         if (!Array.isArray(parsedData)) {
           alert('Invalid JSON format: Expected an array of invoices.');
           return;
         }
 
-        const validUens = STALLS.map(s => s.stallUen.toUpperCase());
+        const validUens = STALLS.map((s) => s.stallUen.toUpperCase());
 
         const formattedInvoices = parsedData.map((item, index) => {
           const normalizedUen = item.stallUen ? item.stallUen.toUpperCase().trim() : '';
@@ -77,7 +97,7 @@ function App() {
     const dataStr = JSON.stringify(invoices, null, 2);
     const blob = new Blob([dataStr], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-    
+
     const link = document.createElement('a');
     link.href = url;
     link.download = `hawker_invoices_${new Date().toISOString().split('T')[0]}.json`;
@@ -85,81 +105,86 @@ function App() {
     URL.revokeObjectURL(url);
   };
 
-  // Filter invoices by Stall UEN
-  const filteredInvoices = selectedStallUen === 'All' 
-    ? invoices 
-    : invoices.filter(inv => inv.stallUen === selectedStallUen);
+  // Enforce stall scope: Staff can ONLY ever see their own stall's data
+  const effectiveStallUen =
+    currentUser?.role === 'staff' ? currentUser.stallUen : selectedStallUen;
+
+  // Get sorted unique YYYY-MM months available in invoices
+  const availableMonths = Array.from(
+    new Set(invoices.map((inv) => inv.startDate.slice(0, 7)))
+  )
+    .sort()
+    .reverse();
+
+  // Filter invoices by effective Stall UEN and Month
+  const filteredInvoices = invoices.filter((inv) => {
+    const matchesStall = effectiveStallUen === 'All' || inv.stallUen === effectiveStallUen;
+    const matchesMonth = selectedMonth === 'All' || inv.startDate.startsWith(selectedMonth);
+    return matchesStall && matchesMonth;
+  });
 
   return (
     <div className="app-container">
-      <header className="navbar">
-        <h1>🍜 HawkerLedger Invoice Manager</h1>
-        
-        <div className="controls">
-          <label>
-            Role: 
-            <select value={role} onChange={(e) => {
-              setRole(e.target.value);
-              if (e.target.value === 'staff' && selectedStallUen === 'All') {
-                setSelectedStallUen(STALLS[0].stallUen);
-              }
-            }}>
-              <option value="staff">Stall Staff</option>
-              <option value="manager">Owner / Manager</option>
-            </select>
-          </label>
-
-          <label>
-            Stall Filter: 
-            <select value={selectedStallUen} onChange={(e) => setSelectedStallUen(e.target.value)}>
-              {role === 'manager' && <option value="All">All Stalls (Overview)</option>}
-              {STALLS.map(stall => (
-                <option key={stall.stallUen} value={stall.stallUen}>
-                  {stall.stallName} (UEN: {stall.stallUen})
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <div className="json-actions">
-            <input 
-              type="file" 
-              accept=".json" 
-              ref={fileInputRef} 
-              style={{ display: 'none' }} 
-              onChange={handleImportJSON} 
-            />
-            <button type="button" className="btn-json" onClick={() => fileInputRef.current.click()}>
-              📂 Import JSON
-            </button>
-            <button type="button" className="btn-json" onClick={handleExportJSON}>
-              💾 Export JSON
-            </button>
-          </div>
-        </div>
-      </header>
+      <Navbar
+        currentUser={currentUser}
+        onLogout={handleLogout}
+        activePage={activePage}
+        setActivePage={setActivePage}
+        selectedStallUen={effectiveStallUen}
+        setSelectedStallUen={setSelectedStallUen}
+        selectedMonth={selectedMonth}
+        setSelectedMonth={setSelectedMonth}
+        availableMonths={availableMonths}
+        stalls={STALLS}
+      />
 
       <main className="main-content">
-        {role === 'manager' && (
-          <Dashboard invoices={invoices} stalls={STALLS} />
+        {!currentUser ? (
+          <Login stalls={STALLS} onLogin={handleLogin} />
+        ) : (
+          <>
+            {activePage === 'dashboard' && (
+              <Dashboard
+                invoices={filteredInvoices}
+                stalls={STALLS}
+                selectedStallUen={effectiveStallUen}
+                selectedMonth={selectedMonth}
+              />
+            )}
+
+            {activePage === 'records' && (
+              <TransactionList
+                invoices={filteredInvoices}
+                stalls={STALLS}
+                role={currentUser.role}
+                onVoid={voidInvoice}
+                onDelete={deleteInvoice}
+                onNavigateAdd={() => setActivePage('add')}
+              />
+            )}
+
+            {activePage === 'add' && (
+              <RecordForm
+                stalls={STALLS}
+                selectedStallUen={
+                  effectiveStallUen === 'All' ? STALLS[0].stallUen : effectiveStallUen
+                }
+                role={currentUser.role}
+                onAdd={addInvoice}
+                onBack={() => setActivePage('records')}
+              />
+            )}
+          </>
         )}
-
-        <div className="workspace-grid">
-          <RecordForm 
-            stalls={STALLS} 
-            selectedStallUen={selectedStallUen === 'All' ? STALLS[0].stallUen : selectedStallUen}
-            onAdd={addInvoice} 
-          />
-
-          <TransactionList 
-            invoices={filteredInvoices} 
-            stalls={STALLS}
-            role={role}
-            onVoid={voidInvoice}
-            onDelete={deleteInvoice}
-          />
-        </div>
       </main>
+
+      {currentUser && (
+        <Footer
+          onImportJSON={handleImportJSON}
+          onExportJSON={handleExportJSON}
+          totalCount={filteredInvoices.length}
+        />
+      )}
     </div>
   );
 }

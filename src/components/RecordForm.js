@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-function RecordForm({ stalls, selectedStallUen, onAdd }) {
+function RecordForm({ stalls, selectedStallUen, role, onAdd, onBack }) {
   const [stallUen, setStallUen] = useState(selectedStallUen);
   const [name, setName] = useState('');
   const [startDate, setStartDate] = useState(new Date().toISOString().split('T')[0]);
@@ -8,6 +8,8 @@ function RecordForm({ stalls, selectedStallUen, onAdd }) {
   const [type, setType] = useState('Receivable');
   const [amount, setAmount] = useState('');
   const [receiptFile, setReceiptFile] = useState(null);
+
+  const isStaff = role === 'staff';
 
   useEffect(() => {
     setStallUen(selectedStallUen);
@@ -17,8 +19,11 @@ function RecordForm({ stalls, selectedStallUen, onAdd }) {
     e.preventDefault();
     if (!name.trim() || !amount || parseFloat(amount) <= 0) return;
 
+    // Enforce locked stall UEN if logged in as Stall Staff
+    const effectiveUen = isStaff ? selectedStallUen : stallUen;
+
     onAdd({
-      stallUen,
+      stallUen: effectiveUen,
       name: name.trim(),
       startDate,
       endDate,
@@ -32,85 +37,112 @@ function RecordForm({ stalls, selectedStallUen, onAdd }) {
     setAmount('');
     setReceiptFile(null);
     e.target.reset();
+
+    if (onBack) onBack();
   };
 
   return (
-    <div className="card form-card">
-      <h3>➕ Record New Invoice</h3>
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label>Stall (UEN)</label>
-          <select value={stallUen} onChange={(e) => setStallUen(e.target.value)}>
-            {stalls.map(s => (
-              <option key={s.stallUen} value={s.stallUen}>
-                {s.stallName} (UEN: {s.stallUen})
-              </option>
-            ))}
-          </select>
+    <div className="page-wrapper form-page-wrapper">
+      <div className="card form-card">
+        <div className="page-header-row">
+          <h2>➕ Record New Invoice</h2>
+          {onBack && (
+            <button type="button" className="btn-secondary" onClick={onBack}>
+              ← Back to Records
+            </button>
+          )}
         </div>
 
-        <div className="form-group">
-          <label>Invoice Name / Description</label>
-          <input 
-            type="text" 
-            placeholder="e.g., Fresh Chicken Supply or Daily Sales" 
-            value={name} 
-            onChange={(e) => setName(e.target.value)} 
-            required 
-          />
-        </div>
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label>
+              Stall (UEN) {isStaff && <span style={{ color: '#64748b', fontWeight: 400 }}>(Locked to your stall)</span>}
+            </label>
+            <select
+              value={isStaff ? selectedStallUen : stallUen}
+              onChange={(e) => setStallUen(e.target.value)}
+              disabled={isStaff}
+              style={isStaff ? { backgroundColor: '#f1f5f9', cursor: 'not-allowed', color: '#475569' } : {}}
+            >
+              {stalls.map((s) => (
+                <option key={s.stallUen} value={s.stallUen}>
+                  {s.stallName} (UEN: {s.stallUen})
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div className="form-group">
-          <label>Type</label>
-          <select value={type} onChange={(e) => setType(e.target.value)}>
-            <option value="Receivable">Receivable (Money In)</option>
-            <option value="Payable">Payable (Money Out)</option>
-          </select>
-        </div>
+          <div className="form-group">
+            <label>Invoice Name / Description</label>
+            <input
+              type="text"
+              placeholder="e.g., Fresh Chicken Supply or Daily Sales"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+            />
+          </div>
 
-        <div className="form-group">
-          <label>Date Issued (Start Date)</label>
-          <input 
-            type="date" 
-            value={startDate} 
-            onChange={(e) => setStartDate(e.target.value)} 
-            required 
-          />
-        </div>
+          <div className="form-row-2">
+            <div className="form-group">
+              <label>Type</label>
+              <select value={type} onChange={(e) => setType(e.target.value)}>
+                <option value="Receivable">Receivable (Money In)</option>
+                <option value="Payable">Payable (Money Out)</option>
+              </select>
+            </div>
 
-        <div className="form-group">
-          <label>End Date (Optional)</label>
-          <input 
-            type="date" 
-            value={endDate} 
-            min={startDate}
-            onChange={(e) => setEndDate(e.target.value)} 
-          />
-        </div>
+            <div className="form-group">
+              <label>Amount ($ SGD)</label>
+              <input
+                type="number"
+                step="0.01"
+                placeholder="0.00"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                required
+              />
+            </div>
+          </div>
 
-        <div className="form-group">
-          <label>Amount ($ SGD)</label>
-          <input 
-            type="number" 
-            step="0.01" 
-            placeholder="0.00" 
-            value={amount} 
-            onChange={(e) => setAmount(e.target.value)} 
-            required 
-          />
-        </div>
+          <div className="form-row-2">
+            <div className="form-group">
+              <label>Date Issued (Start Date)</label>
+              <input
+                type="date"
+                value={startDate}
+                onChange={(e) => setStartDate(e.target.value)}
+                required
+              />
+            </div>
 
-        <div className="form-group">
-          <label>Upload Invoice / Receipt (Optional)</label>
-          <input 
-            type="file" 
-            accept="image/*,.pdf" 
-            onChange={(e) => setReceiptFile(e.target.files[0])} 
-          />
-        </div>
+            <div className="form-group">
+              <label>End Date (Optional)</label>
+              <input
+                type="date"
+                value={endDate}
+                min={startDate}
+                onChange={(e) => setEndDate(e.target.value)}
+              />
+            </div>
+          </div>
 
-        <button type="submit" className="btn-primary">Save Invoice</button>
-      </form>
+          <div className="form-group">
+            <label>Upload Invoice / Receipt (Optional)</label>
+            <input
+              type="file"
+              accept="image/*,.pdf"
+              onChange={(e) => setReceiptFile(e.target.files[0])}
+            />
+          </div>
+
+          <div className="form-actions">
+            <button type="submit" className="btn-primary">
+              Save Invoice
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }
