@@ -1,8 +1,5 @@
 import React, { useState, useRef } from 'react';
-import RecordForm from './components/RecordForm';
-import TransactionList from './components/TransactionList';
 import Dashboard from './components/Dashboard';
-import STALLS from './data/stalls.json';
 import initialInvoicesData from './data/invoices.json';
 import './App.css';
 
@@ -96,3 +93,72 @@ function App() {
         <h1>🍜 HawkerLedger Invoice Manager</h1>
         
         <div className="controls">
+          <label>
+            Role: 
+            <select value={role} onChange={(e) => {
+              setRole(e.target.value);
+              if (e.target.value === 'staff' && selectedStallUen === 'All') {
+                setSelectedStallUen(STALLS[0].stallUen);
+              }
+            }}>
+              <option value="staff">Stall Staff</option>
+              <option value="manager">Owner / Manager</option>
+            </select>
+          </label>
+
+          <label>
+            Stall Filter: 
+            <select value={selectedStallUen} onChange={(e) => setSelectedStallUen(e.target.value)}>
+              {role === 'manager' && <option value="All">All Stalls (Overview)</option>}
+              {STALLS.map(stall => (
+                <option key={stall.stallUen} value={stall.stallUen}>
+                  {stall.stallName} (UEN: {stall.stallUen})
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <div className="json-actions">
+            <input 
+              type="file" 
+              accept=".json" 
+              ref={fileInputRef} 
+              style={{ display: 'none' }} 
+              onChange={handleImportJSON} 
+            />
+            <button type="button" className="btn-json" onClick={() => fileInputRef.current.click()}>
+              📂 Import JSON
+            </button>
+            <button type="button" className="btn-json" onClick={handleExportJSON}>
+              💾 Export JSON
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="main-content">
+        {role === 'manager' && (
+          <Dashboard invoices={invoices} stalls={STALLS} />
+        )}
+
+        <div className="workspace-grid">
+          <RecordForm 
+            stalls={STALLS} 
+            selectedStallUen={selectedStallUen === 'All' ? STALLS[0].stallUen : selectedStallUen}
+            onAdd={addInvoice} 
+          />
+
+          <TransactionList 
+            invoices={filteredInvoices} 
+            stalls={STALLS}
+            role={role}
+            onVoid={voidInvoice}
+            onDelete={deleteInvoice}
+          />
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default App;

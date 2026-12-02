@@ -36,3 +36,17 @@
     transform: rotate(360deg);
   }
 }
+
+.controls { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.json-actions { display: flex; gap: 0.5rem; }
+.btn-json {
+  background: #34495e;
+  color: white;
+  border: 1px solid #5d6d7e;
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.btn-json:hover { background: #1abc9c; border-color: #1abc9c; }
