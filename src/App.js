@@ -1,4 +1,6 @@
 import React, { useState, useRef } from 'react';
+import RecordForm from './components/RecordForm';
+import TransactionList from './components/TransactionList';
 import Dashboard from './components/Dashboard';
 import STALLS from './data/stalls.json';
 import initialInvoicesData from './data/invoices.json';
