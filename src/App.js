@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import Dashboard from './components/Dashboard';
+import STALLS from './data/stalls.json';
 import initialInvoicesData from './data/invoices.json';
 import './App.css';
 
