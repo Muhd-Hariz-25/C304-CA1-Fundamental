@@ -13,6 +13,7 @@ function App() {
   const [currentUser, setCurrentUser] = useState(null); // null = shows Login screen
   const [activePage, setActivePage] = useState('dashboard'); // 'dashboard' | 'records' | 'add'
   const [selectedStallUen, setSelectedStallUen] = useState('All');
+  const [selectedYear, setSelectedYear] = useState('All');
   const [selectedMonth, setSelectedMonth] = useState('All');
   const [invoices, setInvoices] = useState(initialInvoicesData);
 
@@ -20,6 +21,7 @@ function App() {
   const handleLogin = (user) => {
     setCurrentUser(user);
     setSelectedStallUen(user.role === 'manager' ? 'All' : user.stallUen);
+    setSelectedYear('All');
     setSelectedMonth('All');
     setActivePage('dashboard');
   };
@@ -28,6 +30,7 @@ function App() {
   const handleLogout = () => {
     setCurrentUser(null);
     setSelectedStallUen('All');
+    setSelectedYear('All');
     setSelectedMonth('All');
     setActivePage('dashboard');
   };
@@ -109,18 +112,12 @@ function App() {
   const effectiveStallUen =
     currentUser?.role === 'staff' ? currentUser.stallUen : selectedStallUen;
 
-  // Get sorted unique YYYY-MM months available in invoices
-  const availableMonths = Array.from(
-    new Set(invoices.map((inv) => inv.startDate.slice(0, 7)))
-  )
-    .sort()
-    .reverse();
-
-  // Filter invoices by effective Stall UEN and Month
+  // Filter invoices by effective Stall UEN, Year, and Month
   const filteredInvoices = invoices.filter((inv) => {
     const matchesStall = effectiveStallUen === 'All' || inv.stallUen === effectiveStallUen;
-    const matchesMonth = selectedMonth === 'All' || inv.startDate.startsWith(selectedMonth);
-    return matchesStall && matchesMonth;
+    const matchesYear = selectedYear === 'All' || inv.startDate.startsWith(selectedYear);
+    const matchesMonth = selectedMonth === 'All' || inv.startDate.slice(5, 7) === selectedMonth;
+    return matchesStall && matchesYear && matchesMonth;
   });
 
   return (
@@ -132,9 +129,10 @@ function App() {
         setActivePage={setActivePage}
         selectedStallUen={effectiveStallUen}
         setSelectedStallUen={setSelectedStallUen}
+        selectedYear={selectedYear}
+        setSelectedYear={setSelectedYear}
         selectedMonth={selectedMonth}
         setSelectedMonth={setSelectedMonth}
-        availableMonths={availableMonths}
         stalls={STALLS}
       />
 
@@ -148,6 +146,7 @@ function App() {
                 invoices={filteredInvoices}
                 stalls={STALLS}
                 selectedStallUen={effectiveStallUen}
+                selectedYear={selectedYear}
                 selectedMonth={selectedMonth}
               />
             )}

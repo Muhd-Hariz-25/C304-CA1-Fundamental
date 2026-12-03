@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { FormAlert } from './Alert';
 
 function RecordForm({ stalls, selectedStallUen, role, onAdd, onBack }) {
   const [stallUen, setStallUen] = useState(selectedStallUen);
@@ -8,6 +9,7 @@ function RecordForm({ stalls, selectedStallUen, role, onAdd, onBack }) {
   const [type, setType] = useState('Receivable');
   const [amount, setAmount] = useState('');
   const [receiptFile, setReceiptFile] = useState(null);
+  const [formAlert, setFormAlert] = useState(null);
 
   const isStaff = role === 'staff';
 
@@ -17,7 +19,38 @@ function RecordForm({ stalls, selectedStallUen, role, onAdd, onBack }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!name.trim() || !amount || parseFloat(amount) <= 0) return;
+
+    const missingField = [
+      [!stallUen, 'Stall (UEN)'],
+      [!name.trim(), 'Invoice Name / Description'],
+      [!amount, 'Amount ($ SGD)'],
+      [!startDate, 'Date Issued (Start Date)'],
+    ].find(([isMissing]) => isMissing);
+
+    if (missingField) {
+      setFormAlert({
+        title: 'Missing required field',
+        message: `Please enter a value for ${missingField[1]}.`,
+      });
+      return;
+    }
+
+    const numericAmount = Number(amount);
+    if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
+      setFormAlert({
+        title: 'Invalid amount',
+        message: 'Please enter a valid amount greater than zero.',
+      });
+      return;
+    }
+
+    if (endDate && endDate < startDate) {
+      setFormAlert({
+        title: 'Invalid end date',
+        message: 'The end date must be on or after the start date.',
+      });
+      return;
+    }
 
     // Enforce locked stall UEN if logged in as Stall Staff
     const effectiveUen = isStaff ? selectedStallUen : stallUen;
@@ -28,7 +61,7 @@ function RecordForm({ stalls, selectedStallUen, role, onAdd, onBack }) {
       startDate,
       endDate,
       type,
-      amount: parseFloat(amount),
+      amount: numericAmount,
       receipt: receiptFile ? receiptFile.name : null,
     });
 
@@ -53,7 +86,7 @@ function RecordForm({ stalls, selectedStallUen, role, onAdd, onBack }) {
           )}
         </div>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} noValidate>
           <div className="form-group">
             <label>
               Stall (UEN) {isStaff && <span style={{ color: '#64748b', fontWeight: 400 }}>(Locked to your stall)</span>}
@@ -143,6 +176,12 @@ function RecordForm({ stalls, selectedStallUen, role, onAdd, onBack }) {
           </div>
         </form>
       </div>
+      <FormAlert
+        isOpen={Boolean(formAlert)}
+        title={formAlert?.title}
+        message={formAlert?.message}
+        onClose={() => setFormAlert(null)}
+      />
     </div>
   );
 }

@@ -7,18 +7,28 @@ function Navbar({
   setActivePage,
   selectedStallUen,
   setSelectedStallUen,
+  selectedYear,
+  setSelectedYear,
   selectedMonth,
   setSelectedMonth,
-  availableMonths,
   stalls,
 }) {
   const currentStall = stalls.find((s) => s.stallUen === selectedStallUen);
 
-  const formatMonthLabel = (ym) => {
-    const [year, month] = ym.split('-');
-    const date = new Date(year, Number(month) - 1);
-    return date.toLocaleString('en-SG', { month: 'short', year: 'numeric' });
-  };
+  const months = [
+    { value: '01', label: 'January' },
+    { value: '02', label: 'February' },
+    { value: '03', label: 'March' },
+    { value: '04', label: 'April' },
+    { value: '05', label: 'May' },
+    { value: '06', label: 'June' },
+    { value: '07', label: 'July' },
+    { value: '08', label: 'August' },
+    { value: '09', label: 'September' },
+    { value: '10', label: 'October' },
+    { value: '11', label: 'November' },
+    { value: '12', label: 'December' },
+  ];
 
   return (
     <header className="navbar">
@@ -88,14 +98,27 @@ function Navbar({
               )}
 
               <select
+                aria-label="Year Filter"
+                value={selectedYear}
+                onChange={(e) => {
+                  setSelectedYear(e.target.value);
+                  setSelectedMonth('All');
+                }}
+              >
+                <option value="All">All Years</option>
+                <option value="2025">2025</option>
+                <option value="2026">2026</option>
+              </select>
+
+              <select
                 aria-label="Month Filter"
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
               >
                 <option value="All">All Months</option>
-                {availableMonths.map((ym) => (
-                  <option key={ym} value={ym}>
-                    {formatMonthLabel(ym)}
+                {months.map((month) => (
+                  <option key={month.value} value={month.value}>
+                    {month.label}
                   </option>
                 ))}
               </select>

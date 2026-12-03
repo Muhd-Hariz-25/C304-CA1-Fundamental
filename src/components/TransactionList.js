@@ -1,7 +1,25 @@
 import React, { useState } from 'react';
+import Alert from './Alert';
 
 function TransactionList({ invoices, stalls, role, onVoid, onDelete, onNavigateAdd }) {
   const [searchTerm, setSearchTerm] = useState('');
+  const [confirmation, setConfirmation] = useState(null);
+
+  const requestConfirmation = (action, invoiceId) => {
+    setConfirmation({ action, invoiceId });
+  };
+
+  const handleProceed = () => {
+    if (!confirmation) return;
+
+    if (confirmation.action === 'void') {
+      onVoid(confirmation.invoiceId);
+    } else {
+      onDelete(confirmation.invoiceId);
+    }
+
+    setConfirmation(null);
+  };
 
   const getStallInfo = (stallUen) => {
     return stalls.find((s) => s.stallUen === stallUen);
@@ -100,11 +118,11 @@ function TransactionList({ invoices, stalls, role, onVoid, onDelete, onNavigateA
                     {role === 'manager' && (
                       <td className="action-buttons">
                         {inv.status === 'Active' && (
-                          <button className="btn-void" onClick={() => onVoid(inv.id)}>
+                          <button className="btn-void" onClick={() => requestConfirmation('void', inv.id)}>
                             Void
                           </button>
                         )}
-                        <button className="btn-delete" onClick={() => onDelete(inv.id)}>
+                        <button className="btn-delete" onClick={() => requestConfirmation('delete', inv.id)}>
                           Delete
                         </button>
                       </td>
@@ -116,6 +134,13 @@ function TransactionList({ invoices, stalls, role, onVoid, onDelete, onNavigateA
           </tbody>
         </table>
       </div>
+      <Alert
+        isOpen={Boolean(confirmation)}
+        title={confirmation?.action === 'void' ? 'Void invoice?' : 'Delete invoice?'}
+        message={`Are you sure you want to ${confirmation?.action} invoice ${confirmation?.invoiceId}?`}
+        onProceed={handleProceed}
+        onBack={() => setConfirmation(null)}
+      />
     </div>
   );
 }

@@ -13,7 +13,7 @@ import { Bar, Doughnut } from 'react-chartjs-2';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Title, Tooltip, Legend);
 
-function Dashboard({ invoices, stalls, selectedStallUen, selectedMonth }) {
+function Dashboard({ invoices, stalls, selectedStallUen, selectedYear, selectedMonth }) {
   const activeInvoices = invoices.filter(inv => inv.status === 'Active');
 
   const totalReceivable = activeInvoices
@@ -99,7 +99,11 @@ function Dashboard({ invoices, stalls, selectedStallUen, selectedMonth }) {
     ],
   };
 
-  const monthSuffix = selectedMonth === 'All' ? 'All Months' : formatMonthLabel(selectedMonth);
+  const monthSuffix = selectedMonth === 'All'
+    ? `${selectedYear === 'All' ? 'All Years' : selectedYear} — All Months`
+    : `${new Date(2026, Number(selectedMonth) - 1).toLocaleString('en-SG', {
+        month: 'short',
+      })}${selectedYear === 'All' ? ' (All Years)' : ` ${selectedYear}`}`;
 
   return (
     <section className="dashboard-section">
