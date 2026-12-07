@@ -1,4 +1,4 @@
-// Hariz, Alert
+// Hariz segment, Alert component
 import React from 'react';
 
 function Alert({ isOpen, title, message, onProceed, onBack }) {

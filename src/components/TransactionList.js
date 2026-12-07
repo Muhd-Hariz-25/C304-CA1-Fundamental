@@ -1,24 +1,17 @@
+// hariz segment, Listing of all invoice
 import React, { useState } from 'react';
 import Alert from './Alert';
 
-function TransactionList({ invoices, stalls, role, onVoid, onDelete, onNavigateAdd }) {
+function TransactionList({ invoices, stalls, role, onVoid, onEdit, onNavigateAdd }) {
   const [searchTerm, setSearchTerm] = useState('');
-  const [confirmation, setConfirmation] = useState(null);
+  const [invoiceToVoid, setInvoiceToVoid] = useState(null);
 
-  const requestConfirmation = (action, invoiceId) => {
-    setConfirmation({ action, invoiceId });
-  };
+  const requestVoidConfirmation = (invoiceId) => setInvoiceToVoid(invoiceId);
 
   const handleProceed = () => {
-    if (!confirmation) return;
-
-    if (confirmation.action === 'void') {
-      onVoid(confirmation.invoiceId);
-    } else {
-      onDelete(confirmation.invoiceId);
-    }
-
-    setConfirmation(null);
+    if (!invoiceToVoid) return;
+    onVoid(invoiceToVoid);
+    setInvoiceToVoid(null);
   };
 
   const getStallInfo = (stallUen) => {
@@ -118,13 +111,23 @@ function TransactionList({ invoices, stalls, role, onVoid, onDelete, onNavigateA
                     {role === 'manager' && (
                       <td className="action-buttons">
                         {inv.status === 'Active' && (
-                          <button className="btn-void" onClick={() => requestConfirmation('void', inv.id)}>
-                            Void
-                          </button>
+                          <>
+                            <button
+                              type="button"
+                              className="btn-edit"
+                              onClick={() => onEdit(inv)}
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              className="btn-void"
+                              onClick={() => requestVoidConfirmation(inv.id)}
+                            >
+                              Void
+                            </button>
+                          </>
                         )}
-                        <button className="btn-delete" onClick={() => requestConfirmation('delete', inv.id)}>
-                          Delete
-                        </button>
                       </td>
                     )}
                   </tr>
@@ -135,11 +138,11 @@ function TransactionList({ invoices, stalls, role, onVoid, onDelete, onNavigateA
         </table>
       </div>
       <Alert
-        isOpen={Boolean(confirmation)}
-        title={confirmation?.action === 'void' ? 'Void invoice?' : 'Delete invoice?'}
-        message={`Are you sure you want to ${confirmation?.action} invoice ${confirmation?.invoiceId}?`}
+        isOpen={Boolean(invoiceToVoid)}
+        title="Void invoice?"
+        message={`Are you sure you want to void invoice ${invoiceToVoid}?`}
         onProceed={handleProceed}
-        onBack={() => setConfirmation(null)}
+        onBack={() => setInvoiceToVoid(null)}
       />
     </div>
   );

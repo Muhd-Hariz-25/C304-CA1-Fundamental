@@ -1,70 +1,107 @@
-# Getting Started with Create React App
+# Fundamentals
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Fundamentals is a simple web app to help hawker stall owners and centre managers track daily bills, sales, and cash flow.
 
-## Available Scripts
+## 1. The Problem
 
-In the project directory, you can run:
+Hawkers in Singapore work 12 to 14 hours a day under heavy cost pressure. Many spend over S$10,000 a month on rent, ingredients, and fees while taking home very small profits ([Hawkernomics, 2025](https://www.hack.gov.sg/2025/hawkernomics/)).
 
-### `npm start`
+Because they do not have the time, budget, or tech background for complicated business software, most rely on paper notebooks and thermal receipts that fade over time.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+When a successful hawker expands to multiple stalls and nears Singapore's [S$1 million mandatory GST limit](https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-registration-deregistration/do-i-need-to-register-for-gst), poor record-keeping puts them at risk of missing supplier overcharges, losing track of payouts, and facing heavy IRAS fines.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 2. Who This App Is For
 
-### `npm test`
+- **Main Users (Growing Multi-Stall Owners):** Second-generation "hawkerpreneurs" and owners running 2 to 4 stalls across hawker centres and coffee shops.
+  - *Why they need it:* Running 2 to 4 stalls brings in S$60,000 to S$100,000+ a month, putting them close to IRAS's S$1 million/year GST rule. However, their profit margins are still very tight, so they cannot afford S$800+/month accountants or expensive corporate software.
+- **Secondary Users (Single-Stall Owners & Centre Managers):**
+  - Independent stall owners who want to catch hidden supplier price hikes and stop losing paper receipts.
+  - Hawker centre managers who need a clear view of records across all stalls.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 3. Real Pain Points We Are Solving
 
-### `npm run build`
+- **No Time for Paperwork:** After standing over a hot stove for up to 14 hours, hawkers are too tired at night to match paper receipts with [SGQR](https://www.mas.gov.sg/development/e-payments/sgqr) payouts and GrabFood statements ([Hawkernomics, 2025](https://www.hack.gov.sg/2025/hawkernomics/)).
+- **Tight Budgets:** With monthly bills over S$10,000 and take-home pay often under S$2,000, paying S$400–S$800+ a month for a bookkeeper wipes out their earnings ([Hawkernomics, 2025](https://www.hack.gov.sg/2025/hawkernomics/)).
+- **Hidden Cost Leaks:** Because wet market and wholesaler bills are kept on paper, hawkers often miss when ingredient prices quietly go up or when a supplier bills them twice ([MSE Parliamentary Response on Hawker Ingredient Costs](https://www.mse.gov.sg/latest-news/response-to-motion-on-hawker-culture-by-senior-minister-of-state-ministry-of-sustainability-and-the-environment-dr-koh-poh-koon/)).
+- **Tax & Audit Risks When Growing:** Crossing S$1 million in yearly sales means hawkers must register for [9% GST](https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-registration-deregistration/do-i-need-to-register-for-gst) and keep clear records for [5 years](https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/keeping-records)—something shoeboxes full of faded receipts cannot support.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 4. Setup and Run
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. Download and install [Node.js](https://nodejs.org/).
+2. Open your terminal in the project folder and install the required packages:
+   ```bash
+   npm install
+   ```
+3. Start the app:
+   ```bash
+   npm start
+   ```
+4. Open [http://localhost:3000](http://localhost:3000) in your browser. Click any demo account on the side to log in, or type a demo username with the password `123`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 5. Current App Features
 
-### `npm run eject`
+- **Role-Based Demo Login:** Log in as a centre manager (can see all stalls) or stall staff (can only see their own stall).
+- **Cash-Flow Dashboard:** View total money coming in (receivables), money going out (payables), and net balance, complete with charts broken down by stall or month.
+- **Searchable Record List:** Quickly find past bills and sales. Managers can edit or void active entries.
+- **Easy Record Entry:** Add new income or expense records with built-in checks for valid dates and amounts, plus an option to attach a receipt file name.
+- **Quick Filters:** Filter all numbers and charts by stall, year, and month.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+> **Current Prototype Limits:** Right now, records are saved temporarily in browser memory and reset when the page is refreshed. Attached receipts only save the file name (not the actual image/file).
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 6. Pages and Navigation
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- **Login (`App.js`):** Sign in using a demo account or username/password.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+  ![Login page](documents/LoginPage.png)
 
-## Learn More
+- **Dashboard (`Dashboard.js`):** View cash-flow totals and charts. Use the top bar to filter by stall (managers only), year, and month.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+  ![Dashboard page](documents/DashboardPage.png)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- **Records:** Search through all logged bills and sales. Managers can edit or void active records here. Click **Add Invoice** or **New Invoice** to log a new entry.
 
-### Code Splitting
+  ![Transaction records page](documents/TransactionPage.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- **New/Edit Invoice:** Fill in or update an income or expense record and return to the Records page. Click the app logo/brand button to return to the Dashboard, or **Log Out** to exit.
 
-### Analyzing the Bundle Size
+  ![Add invoice form](documents/AddInvoice.png)
+  ![Edit invoice form](documents/EditInvoice.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 7. Component Tree for Pages
 
-### Making a Progressive Web App
+![Component tree diagram](documents/ComponentTree.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 8. Sample Data and Planned Database Structure
 
-### Advanced Configuration
+Right now, the app uses sample files in `src/data/`:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- `users.json` (1 manager and 4 stall staff accounts)
+- `stalls.json` (4 sample hawker stalls)
+- `invoices.json` (sample income and expense records)
 
-### Deployment
+When we build the real backend database, it will store:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+- **User:** Username/email, secure password, display name, role (manager or staff), and assigned stall.
+- **Stall:** Business registration number (UEN) and stall name.
+- **Invoice:** Record ID, stall, item description, start/end dates, type (money in or money out), amount, receipt link, and status (active or voided).
+- **Receipt (Optional):** Uploaded file details linked to its matching invoice.
 
-### `npm run build` fails to minify
+## 9. Planned API Endpoints for CA2
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+| Method   | Endpoint                 | Description                                               | Access                            |
+| :------- | :----------------------- | :-------------------------------------------------------- | :-------------------------------- |
+| `POST`   | `/api/auth/login`        | Verify username/password and return user profile & token  | Public                            |
+| `GET`    | `/api/stalls`            | Get list of all hawker stalls (UEN and stall name)        | Manager / Staff                   |
+| `GET`    | `/api/invoices`          | Fetch invoices (supports filtering by stall, year, month) | Manager (All) / Staff (Own Stall) |
+| `POST`   | `/api/invoices`          | Create a new receivable or payable invoice record         | Manager / Staff                   |
+| `PATCH`  | `/api/invoices/:id/void` | Mark an active invoice as voided                          | Manager Only                      |                   |
+| `POST`   | `/api/receipts`          | Upload receipt image/PDF and link it to an invoice        | Manager / Staff                   |
+
+## 10. Teamwork Distribution and Individual Contribution Evidence
+
+| Name | Contributed |
+| :--- | :--- |
+| `Benard` | Dashboard (`Dashboard.js`), Login (`Login.js`), Navbar (`Navbar.js`), App integration (`App.js`), Mock data (`src/data/`), and global styling (`App.css`) |
+| `Hariz` | Records ledger (`TransactionList.js`), Add/Edit invoice form (`RecordForm.js`), Alert modals (`Alert.js`), and initial `App.js` skeleton |
+

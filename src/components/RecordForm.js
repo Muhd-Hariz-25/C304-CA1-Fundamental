@@ -1,21 +1,24 @@
+// Hariz segment, Adding&updating of invoice
 import React, { useState, useEffect } from 'react';
 import { FormAlert } from './Alert';
 
-function RecordForm({ stalls, selectedStallUen, role, onAdd, onBack }) {
-  const [stallUen, setStallUen] = useState(selectedStallUen);
-  const [name, setName] = useState('');
-  const [startDate, setStartDate] = useState(new Date().toISOString().split('T')[0]);
-  const [endDate, setEndDate] = useState('');
-  const [type, setType] = useState('Receivable');
-  const [amount, setAmount] = useState('');
+function RecordForm({ stalls, selectedStallUen, role, invoice, onAdd, onUpdate, onBack }) {
+  const [stallUen, setStallUen] = useState(invoice?.stallUen || selectedStallUen);
+  const [name, setName] = useState(invoice?.name || '');
+  const [startDate, setStartDate] = useState(
+    invoice?.startDate || new Date().toISOString().split('T')[0]
+  );
+  const [endDate, setEndDate] = useState(invoice?.endDate || '');
+  const [type, setType] = useState(invoice?.type || 'Receivable');
+  const [amount, setAmount] = useState(invoice ? String(invoice.amount) : '');
   const [receiptFile, setReceiptFile] = useState(null);
   const [formAlert, setFormAlert] = useState(null);
 
   const isStaff = role === 'staff';
 
   useEffect(() => {
-    setStallUen(selectedStallUen);
-  }, [selectedStallUen]);
+    if (!invoice) setStallUen(selectedStallUen);
+  }, [selectedStallUen, invoice]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -55,21 +58,21 @@ function RecordForm({ stalls, selectedStallUen, role, onAdd, onBack }) {
     // Enforce locked stall UEN if logged in as Stall Staff
     const effectiveUen = isStaff ? selectedStallUen : stallUen;
 
-    onAdd({
+    const updatedFields = {
       stallUen: effectiveUen,
       name: name.trim(),
       startDate,
       endDate,
       type,
       amount: numericAmount,
-      receipt: receiptFile ? receiptFile.name : null,
-    });
+      receipt: receiptFile ? receiptFile.name : invoice?.receipt || null,
+    };
 
-    setName('');
-    setEndDate('');
-    setAmount('');
-    setReceiptFile(null);
-    e.target.reset();
+    if (invoice) {
+      onUpdate({ ...invoice, ...updatedFields });
+    } else {
+      onAdd(updatedFields);
+    }
 
     if (onBack) onBack();
   };
@@ -78,7 +81,7 @@ function RecordForm({ stalls, selectedStallUen, role, onAdd, onBack }) {
     <div className="page-wrapper form-page-wrapper">
       <div className="card form-card">
         <div className="page-header-row">
-          <h2>➕ Record New Invoice</h2>
+          <h2>{invoice ? 'Edit Invoice' : '➕ Record New Invoice'}</h2>
           {onBack && (
             <button type="button" className="btn-secondary" onClick={onBack}>
               ← Back to Records
@@ -162,6 +165,9 @@ function RecordForm({ stalls, selectedStallUen, role, onAdd, onBack }) {
 
           <div className="form-group">
             <label>Upload Invoice / Receipt (Optional)</label>
+            {invoice?.receipt && (
+              <small>Current file: {invoice.receipt}. Select a new file to replace it.</small>
+            )}
             <input
               type="file"
               accept="image/*,.pdf"
@@ -171,7 +177,7 @@ function RecordForm({ stalls, selectedStallUen, role, onAdd, onBack }) {
 
           <div className="form-actions">
             <button type="submit" className="btn-primary">
-              Save Invoice
+              {invoice ? 'Update Invoice' : 'Save Invoice'}
             </button>
           </div>
         </form>

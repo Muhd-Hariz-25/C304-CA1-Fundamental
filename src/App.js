@@ -1,3 +1,4 @@
+// Benard segment
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -11,11 +12,12 @@ import './App.css';
 
 function App() {
   const [currentUser, setCurrentUser] = useState(null); // null = shows Login screen
-  const [activePage, setActivePage] = useState('dashboard'); // 'dashboard' | 'records' | 'add'
+  const [activePage, setActivePage] = useState('dashboard'); // 'dashboard' | 'records' | 'add' | 'edit'
   const [selectedStallUen, setSelectedStallUen] = useState('All');
   const [selectedYear, setSelectedYear] = useState('All');
   const [selectedMonth, setSelectedMonth] = useState('All');
   const [invoices, setInvoices] = useState(initialInvoicesData);
+  const [editingInvoice, setEditingInvoice] = useState(null);
 
   // Handle Login
   const handleLogin = (user) => {
@@ -29,6 +31,7 @@ function App() {
   // Handle Logout
   const handleLogout = () => {
     setCurrentUser(null);
+    setEditingInvoice(null);
     setSelectedStallUen('All');
     setSelectedYear('All');
     setSelectedMonth('All');
@@ -41,16 +44,31 @@ function App() {
     setInvoices([{ ...newInv, id: generatedId, status: 'Active' }, ...invoices]);
   };
 
+  const updateInvoice = (updatedInvoice) => {
+    setInvoices((currentInvoices) =>
+      currentInvoices.map((invoice) =>
+        invoice.id === updatedInvoice.id ? updatedInvoice : invoice
+      )
+    );
+    setEditingInvoice(null);
+    setActivePage('records');
+  };
+
+  const handleEditInvoice = (invoice) => {
+    setEditingInvoice(invoice);
+    setActivePage('edit');
+  };
+
+  const handleBackToRecords = () => {
+    setEditingInvoice(null);
+    setActivePage('records');
+  };
+
   // Mark an invoice as Voided (Manager only)
   const voidInvoice = (id) => {
     setInvoices(
       invoices.map((inv) => (inv.id === id ? { ...inv, status: 'Voided' } : inv))
     );
-  };
-
-  // Permanently delete an invoice (Manager only)
-  const deleteInvoice = (id) => {
-    setInvoices(invoices.filter((inv) => inv.id !== id));
   };
 
   // Import JSON file handler with UEN validation
@@ -157,20 +175,22 @@ function App() {
                 stalls={STALLS}
                 role={currentUser.role}
                 onVoid={voidInvoice}
-                onDelete={deleteInvoice}
+                onEdit={handleEditInvoice}
                 onNavigateAdd={() => setActivePage('add')}
               />
             )}
 
-            {activePage === 'add' && (
+            {(activePage === 'add' || (activePage === 'edit' && editingInvoice)) && (
               <RecordForm
                 stalls={STALLS}
                 selectedStallUen={
                   effectiveStallUen === 'All' ? STALLS[0].stallUen : effectiveStallUen
                 }
                 role={currentUser.role}
+                invoice={activePage === 'edit' ? editingInvoice : null}
                 onAdd={addInvoice}
-                onBack={() => setActivePage('records')}
+                onUpdate={updateInvoice}
+                onBack={handleBackToRecords}
               />
             )}
           </>

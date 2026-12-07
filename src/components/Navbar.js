@@ -1,3 +1,4 @@
+// Benard segment
 import React from 'react';
 
 function Navbar({

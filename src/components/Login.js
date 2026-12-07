@@ -1,3 +1,4 @@
+// Benard Segment
 import React, { useState } from 'react';
 import USERS from '../data/users.json';
 
