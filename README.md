@@ -13,7 +13,7 @@ When a successful hawker expands to multiple stalls and nears Singapore's [S$1 m
 ## 2. Who This App Is For
 
 - **Main Users (Growing Multi-Stall Owners):** Second-generation "hawkerpreneurs" and owners running 2 to 4 stalls across hawker centres and coffee shops.
-  - *Why they need it:* Running 2 to 4 stalls brings in S$60,000 to S$100,000+ a month, putting them close to IRAS's S$1 million/year GST rule. However, their profit margins are still very tight, so they cannot afford S$800+/month accountants or expensive corporate software.
+  - Why they need it: Running 2 to 4 stalls brings in S\$60,000 to S\$100,000+ a month, putting them close to IRAS's S\$1 million/year GST rule. However, their profit margins are still very tight, so they cannot afford S\$800+/month accountants or expensive corporate software.
 - **Secondary Users (Single-Stall Owners & Centre Managers):**
   - Independent stall owners who want to catch hidden supplier price hikes and stop losing paper receipts.
   - Hawker centre managers who need a clear view of records across all stalls.
@@ -21,9 +21,9 @@ When a successful hawker expands to multiple stalls and nears Singapore's [S$1 m
 ## 3. Real Pain Points We Are Solving
 
 - **No Time for Paperwork:** After standing over a hot stove for up to 14 hours, hawkers are too tired at night to match paper receipts with [SGQR](https://www.mas.gov.sg/development/e-payments/sgqr) payouts and GrabFood statements ([Hawkernomics, 2025](https://www.hack.gov.sg/2025/hawkernomics/)).
-- **Tight Budgets:** With monthly bills over S$10,000 and take-home pay often under S$2,000, paying S$400–S$800+ a month for a bookkeeper wipes out their earnings ([Hawkernomics, 2025](https://www.hack.gov.sg/2025/hawkernomics/)).
+- **Tight Budgets:** With monthly bills over S\$10,000 and take-home pay often under S\$2,000, paying S\$400–S\$800+ a month for a bookkeeper wipes out their earnings ([Hawkernomics, 2025](https://www.hack.gov.sg/2025/hawkernomics/)).
 - **Hidden Cost Leaks:** Because wet market and wholesaler bills are kept on paper, hawkers often miss when ingredient prices quietly go up or when a supplier bills them twice ([MSE Parliamentary Response on Hawker Ingredient Costs](https://www.mse.gov.sg/latest-news/response-to-motion-on-hawker-culture-by-senior-minister-of-state-ministry-of-sustainability-and-the-environment-dr-koh-poh-koon/)).
-- **Tax & Audit Risks When Growing:** Crossing S$1 million in yearly sales means hawkers must register for [9% GST](https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-registration-deregistration/do-i-need-to-register-for-gst) and keep clear records for [5 years](https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/keeping-records)—something shoeboxes full of faded receipts cannot support.
+- **Tax & Audit Risks When Growing:** Crossing S\$1 million in yearly sales means hawkers must register for [9% GST](https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-registration-deregistration/do-i-need-to-register-for-gst) and keep clear records for [5 years](https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/keeping-records)—something shoeboxes full of faded receipts cannot support.
 
 ## 4. Setup and Run
 
